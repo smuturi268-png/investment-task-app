@@ -1,7 +1,6 @@
-// Level Configuration Model
-// Defines what each investment level provides
+const mongoose = require('mongoose');
 
-const levelSchema = {
+const levelSchema = new mongoose.Schema({
   levelNumber: { type: Number, required: true, min: 1, max: 9, unique: true },
   
   // Investment Requirements
@@ -9,9 +8,9 @@ const levelSchema = {
   currency: { type: String, default: 'USD' },
   
   // Task Benefits
-  taskAvailability: { type: Number }, // Number of tasks available per day
-  averagePaymentPerTask: { type: Number },
-  maxEarningsPerDay: { type: Number },
+  taskAvailability: Number,
+  averagePaymentPerTask: Number,
+  maxEarningsPerDay: Number,
   
   // Features
   features: {
@@ -25,18 +24,13 @@ const levelSchema = {
   // Description
   title: String,
   description: String,
-  benefits: [String], // Array of benefit descriptions
+  benefits: [String],
   
   // Status
   isActive: { type: Boolean, default: true },
   
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
-};
+}, { timestamps: true });
 
-// Example levels:
-// Level 1: $10 investment → 2 tasks/day, $0.50-1 per task
-// Level 5: $50 investment → 5 tasks/day, $1-2 per task
-// Level 9: $200+ investment → 10+ tasks/day, $3-5+ per task
-
-module.exports = { levelSchema };
+module.exports = mongoose.model('Level', levelSchema);

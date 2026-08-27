@@ -1,8 +1,7 @@
-// Payment Transaction Model
-// Tracks all financial transactions in the system
+const mongoose = require('mongoose');
 
-const paymentSchema = {
-  userId: { type: String, required: true },
+const paymentSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   type: { type: String, enum: ['task-completion', 'referral-bonus', 'level-upgrade', 'withdrawal'], required: true },
   
   // Amount Details
@@ -11,16 +10,16 @@ const paymentSchema = {
   description: String,
   
   // Related References
-  taskId: String, // For task-completion payments
-  referralId: String, // For referral bonuses
-  levelId: String, // For level upgrades
+  taskId: mongoose.Schema.Types.ObjectId,
+  referralId: mongoose.Schema.Types.ObjectId,
+  levelId: mongoose.Schema.Types.ObjectId,
   
   // Transaction Status
   status: { type: String, enum: ['pending', 'completed', 'failed', 'refunded'], default: 'pending' },
   
   // Payment Method
   paymentMethod: { type: String, enum: ['internal-balance', 'stripe', 'paypal', 'bank-transfer'] },
-  transactionId: String, // External payment gateway ID
+  transactionId: String,
   
   // Timestamps
   createdAt: { type: Date, default: Date.now },
@@ -28,7 +27,7 @@ const paymentSchema = {
   
   // Notes
   notes: String,
-  errorMessage: String // If payment failed
-};
+  errorMessage: String
+}, { timestamps: true });
 
-module.exports = { paymentSchema };
+module.exports = mongoose.model('Payment', paymentSchema);

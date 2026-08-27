@@ -1,30 +1,32 @@
-// Referral Model
-// Tracks referrals and bonuses earned
+const mongoose = require('mongoose');
 
-const referralSchema = {
-  referrerId: { type: String, required: true }, // User who referred
-  referredUserId: { type: String, required: true }, // User who was referred
-  referralCode: { type: String, required: true }, // Code used
+const referralSchema = new mongoose.Schema({
+  referrerId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  referredUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  referralCode: { type: String, required: true },
   
   // Bonus Details
   bonusAmount: { type: Number, required: true },
   bonusStatus: { type: String, enum: ['pending', 'completed', 'forfeited'], default: 'pending' },
   
   // Milestone-based Bonuses
-  referredUserLevel: { type: Number }, // Level of referred user when referral completed
+  referredUserLevel: Number,
   bonusMultiplier: { type: Number, default: 1 },
   
   // Timeline
   referralDate: { type: Date, default: Date.now },
-  activationDate: Date, // When referred user activated account
-  completionDate: Date, // When bonus was credited
+  activationDate: Date,
+  completionDate: Date,
   
   // Status
   status: { type: String, enum: ['active', 'inactive', 'fraud-flagged'], default: 'active' },
   
   // Metadata
   referralSource: { type: String, enum: ['link', 'code', 'social'] },
-  notes: String
-};
+  notes: String,
+  
+  createdAt: { type: Date, default: Date.now },
+  updatedAt: { type: Date, default: Date.now }
+}, { timestamps: true });
 
-module.exports = { referralSchema };
+module.exports = mongoose.model('Referral', referralSchema);
