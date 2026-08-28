@@ -1,15 +1,14 @@
-// Task Model Schema
-// Represents tasks available to users based on their level
+const mongoose = require('mongoose');
 
-const taskSchema = {
+const taskSchema = new mongoose.Schema({
   title: { type: String, required: true },
   description: { type: String, required: true },
-  instructions: { type: String },
+  instructions: String,
   category: { type: String, enum: ['survey', 'testing', 'data-entry', 'review', 'research', 'content'], required: true },
   
   // Level Requirements
-  minLevel: { type: Number, min: 1, max: 9 },
-  maxLevel: { type: Number, min: 1, max: 9 },
+  minLevel: { type: Number, min: 0, max: 9, required: true },
+  maxLevel: { type: Number, min: 0, max: 9, required: true },
   availableToInterns: { type: Boolean, default: false },
   
   // Compensation
@@ -22,21 +21,21 @@ const taskSchema = {
   completedSlots: { type: Number, default: 0 },
   
   // Duration
-  estimatedDuration: { type: Number }, // in minutes
-  deadline: { type: Date },
+  estimatedDuration: Number, // in minutes
+  deadline: Date,
   
   // Task Management
-  createdBy: String, // Admin/Task creator ID
-  assignedUsers: [{ type: String }], // Array of user IDs assigned
-  completedBy: [{ type: String }], // Array of user IDs who completed
+  createdBy: mongoose.Schema.Types.ObjectId,
+  assignedUsers: [mongoose.Schema.Types.ObjectId],
+  completedBy: [mongoose.Schema.Types.ObjectId],
   
   // Metadata
   priority: { type: String, enum: ['low', 'medium', 'high'], default: 'medium' },
   tags: [String],
-  attachments: [String], // URLs or file paths
+  attachments: [String],
   
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now }
-};
+}, { timestamps: true });
 
-module.exports = { taskSchema };
+module.exports = mongoose.model('Task', taskSchema);

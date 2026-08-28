@@ -1,10 +1,21 @@
 require('dotenv').config();
 const express = require('express');
+const connectDB = require('./config/database');
 const app = express();
+
+// Connect to database
+connectDB();
 
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Routes
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/tasks', require('./routes/tasks'));
+app.use('/api/payments', require('./routes/payments'));
+app.use('/api/referrals', require('./routes/referrals'));
+app.use('/api/users', require('./routes/users'));
 
 // Basic route
 app.get('/', (req, res) => {
@@ -19,13 +30,6 @@ app.get('/', (req, res) => {
 app.get('/health', (req, res) => {
   res.json({ status: 'healthy' });
 });
-
-// TODO: Add routes
-// app.use('/api/auth', require('./routes/auth'));
-// app.use('/api/tasks', require('./routes/tasks'));
-// app.use('/api/payments', require('./routes/payments'));
-// app.use('/api/referrals', require('./routes/referrals'));
-// app.use('/api/users', require('./routes/users'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {
